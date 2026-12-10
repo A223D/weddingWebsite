@@ -17,17 +17,25 @@ if (-not (Get-Command php -ErrorAction SilentlyContinue)) {
     exit 1
 }
 
-# Enable SQLite without needing a php.ini.
-$phpArgs = @('-d', 'extension=sqlite3', '-d', 'extension=pdo_sqlite')
-& php @phpArgs -r "exit(extension_loaded('pdo_sqlite') ? 0 : 1);"
+# Load the extensions used by the RSVP backend without needing a php.ini.
+$phpArgs = @('-d', 'extension=sqlite3', '-d', 'extension=pdo_sqlite', '-d', 'extension=mbstring')
+$phpDirectory = Split-Path (Get-Command php).Source
+$bundledExtensions = Join-Path $phpDirectory 'ext'
+if (Test-Path (Join-Path $bundledExtensions 'php_pdo_sqlite.dll')) {
+    $phpArgs = @('-d', "extension_dir=$bundledExtensions") + $phpArgs
+}
+& php @phpArgs -r "exit(extension_loaded('pdo_sqlite') && extension_loaded('mbstring') ? 0 : 1);"
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "PHP is missing the pdo_sqlite extension. Enable extension=pdo_sqlite in php.ini."
+    Write-Host "The RSVP backend needs the PHP extensions pdo_sqlite and mbstring."
     exit 1
 }
 
 # First run: create a local-only config (admin password is "dev").
 if (-not (Test-Path 'api/config.php')) {
-    $hash = & php -r 'echo password_hash("dev", PASSWORD_DEFAULT);'
+    $hash = & php -r "echo password_hash('dev', PASSWORD_DEFAULT);"
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not generate the local admin password hash.'
+    }
     $cfg = "<?php`nreturn ['admin_password_hash' => '$hash', 'secret' => 'local-dev-secret'];`n"
     Set-Content -Path 'api/config.php' -Value $cfg -Encoding ASCII
     Write-Host "Created api/config.php (admin password: dev)."

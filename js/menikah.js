@@ -1,57 +1,74 @@
-// Get that hamburger menu cookin' //
+const countdown = document.getElementById("reception-countdown");
+const receptionStart = document.getElementById("reception-start");
+const startTime = Date.parse(receptionStart.dateTime);
+const units = [
+  { element: countdown.querySelector(".days"), seconds: 86400 },
+  { element: countdown.querySelector(".hours"), seconds: 3600 },
+  { element: countdown.querySelector(".minutes"), seconds: 60 },
+  { element: countdown.querySelector(".seconds"), seconds: 1 }
+];
 
-document.addEventListener("DOMContentLoaded", function() {
-  // Get all "navbar-burger" elements
-  var $navbarBurgers = Array.prototype.slice.call(
-    document.querySelectorAll(".navbar-burger"),
-    0
-  );
-  // Check if there are any navbar burgers
-  if ($navbarBurgers.length > 0) {
-    // Add a click event on each of them
-    $navbarBurgers.forEach(function($el) {
-      $el.addEventListener("click", function() {
-        // Get the target from the "data-target" attribute
-        var target = $el.dataset.target;
-        var $target = document.getElementById(target);
-        // Toggle the class on both the "navbar-burger" and the "navbar-menu"
-        $el.classList.toggle("is-active");
-        $target.classList.toggle("is-active");
-      });
-    });
-  }
-});
+function renderCountdown() {
+  let remaining = Math.ceil((startTime - Date.now()) / 1000);
+  countdown.hidden = remaining <= 0;
+  if (countdown.hidden) return;
 
-// Smooth Anchor Scrolling
-$(document).on("click", 'a[href^="#"]', function(event) {
-  event.preventDefault();
-  $("html, body").animate(
-    {
-      scrollTop: $($.attr(this, "href")).offset().top
-    },
-    500
-  );
-});
-
-// When the user scrolls down 20px from the top of the document, show the scroll up button
-window.onscroll = function() {
-  scrollFunction();
-};
-
-function scrollFunction() {
-  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-    document.getElementById("toTop").style.display = "block";
-  } else {
-    document.getElementById("toTop").style.display = "none";
+  for (const unit of units) {
+    unit.element.textContent = String(Math.floor(remaining / unit.seconds)).padStart(2, "0");
+    remaining %= unit.seconds;
   }
 }
 
-// Preloader
-$(document).ready(function($) {
-  $(".preloader-wrapper").fadeOut();
-  $("body").removeClass("preloader-site");
+renderCountdown();
+if (!countdown.hidden) {
+  const timer = window.setInterval(() => {
+    renderCountdown();
+    if (countdown.hidden) window.clearInterval(timer);
+  }, 1000);
+}
+
+if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const aboutObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("about-visible");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll("[data-about-reveal]").forEach(element => aboutObserver.observe(element));
+
+  const dressCodeObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("dress-code-figure-visible");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll("[data-dress-code-figure]").forEach(figure => dressCodeObserver.observe(figure));
+}
+
+document.querySelectorAll(".family-photo-toggle").forEach(button => {
+  const familyNames = button.getAttribute("aria-describedby");
+  const weddingPhoto = button.querySelector(".family-photo-back");
+
+  button.addEventListener("click", () => {
+    const showWeddingPhoto = button.getAttribute("aria-pressed") === "false";
+    button.setAttribute("aria-pressed", String(showWeddingPhoto));
+    button.setAttribute("aria-describedby", showWeddingPhoto ? `${familyNames} ${weddingPhoto.id}` : familyNames);
+  });
+
+  button.disabled = false;
 });
-$(window).load(function() {
-  var Body = $("body");
-  Body.addClass("preloader-site");
+
+document.querySelectorAll("[data-dress-code-dialog]").forEach(button => {
+  const dialog = document.getElementById(button.dataset.dressCodeDialog);
+
+  button.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
 });
