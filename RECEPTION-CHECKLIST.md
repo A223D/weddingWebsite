@@ -36,7 +36,8 @@ You can fill in the blanks in this file or send the answers in chat. Mark any op
 - [x] **Women’s dress code images** — The For Women pop-up includes one illustration per category.
 - [x] **Men’s dress code images** — The For Men pop-up includes one illustration per category.
 - [ ] **Guest notes (optional)** — Share any travel, accommodation, or gift guidance you want on the invitation. ______
-- [ ] **RSVP deadline** — When should guests respond? ______
+- [x] **Residence and contacts** — The Guest Information section lists the residence address and both phone numbers.
+- [x] **RSVP deadline** — April 15, 2027, listed in the Guest Information FAQ.
 - [ ] **RSVP fields** — The form currently asks for name, attendance, guest count, and an optional message. Should we collect companion names, dietary or accessibility needs, or contact details? ______
 - [ ] **Guest policy** — The RSVP form allows up to six guests. Should the count include the person submitting? Are plus-ones or children welcome? ______
 

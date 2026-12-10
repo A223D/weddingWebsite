@@ -25,6 +25,7 @@
           <a href="#agenda">Agenda</a>
           <a href="#dress-code">Dress Code</a>
           <a href="#rsvp">RSVP</a>
+          <a href="#guest-info">Guest Info</a>
         </nav>
         <div class="hero-body has-text-centered">
           <p class="subtitle">Welcome to the Wedding Reception of</p>
@@ -55,7 +56,7 @@
 
     <main class="main-content">
       <section class="section-light regular-section about-section has-text-centered" aria-labelledby="about-title">
-        <div class="container">
+        <div class="container about-frame">
           <h2 class="title section-title" id="about-title">About Us</h2>
           <div class="about-story">
             <figure class="about-portrait about-portrait--saanika" data-about-reveal>
@@ -107,7 +108,7 @@
               <p class="family-portrait-side">Hers</p>
               <button class="family-photo-toggle" type="button" aria-pressed="false" aria-describedby="parkhi-family-names" disabled>
                 <span class="family-photo-faces">
-                  <span class="family-photo-front">
+                  <span class="family-photo-front family-photo-front--parkhi">
                     <img src="image/parkhi-family.jpg" width="1846" height="1231" alt="" loading="lazy">
                   </span>
                   <span class="family-photo-back" id="parkhi-wedding-photo" aria-hidden="true">Wedding photo coming soon</span>
@@ -316,12 +317,59 @@
             <button type="submit" class="button rsvp-submit">Send RSVP</button>
             <p id="rsvp-status" role="status"></p>
           </form>
+          <p class="rsvp-gift-note">Your presence and warm wishes are the best gifts we could ask for.</p>
+        </div>
+      </section>
+
+      <section class="guest-info has-text-centered" id="guest-info" aria-labelledby="guest-info-title">
+        <div class="container">
+          <h2 class="title section-title" id="guest-info-title">Guest Information</h2>
+          <div class="guest-info-grid">
+            <div class="guest-info-card">
+              <h3>Residence Address</h3>
+              <address>
+                G26, Clarion Park Society<br>
+                D. P. Road, Aundh, Pune<br>
+                Maharashtra 411007, India
+              </address>
+            </div>
+            <div class="guest-info-card" id="guest-contacts">
+              <h3>Contact Numbers</h3>
+              <dl class="guest-contact">
+                <dt>Main:</dt>
+                <dd><a href="tel:+919511261302">+91 95112 61302</a></dd>
+                <dt>Secondary:</dt>
+                <dd><a href="tel:+918263957714">+91 82639 57714</a></dd>
+              </dl>
+            </div>
+          </div>
+          <div class="guest-faq" id="faq">
+            <h3>FAQ</h3>
+            <details>
+              <summary>How and when should I RSVP?</summary>
+              <p>Please RSVP by <time datetime="2027-04-15">April 15, 2027</time> using the <a href="#rsvp">form above</a>, or text or call either of the <a href="#guest-contacts">contact numbers</a>.</p>
+            </details>
+            <details>
+              <summary>Is there parking at Gharkul Lawns?</summary>
+              <p>Yes, parking is available at Gharkul Lawns.</p>
+            </details>
+            <details>
+              <summary>When should I use the residence address?</summary>
+              <p>Use the residence address if you’re visiting our family at home. For the reception, please go to Gharkul Lawns in Pune.</p>
+            </details>
+            <details>
+              <summary>What if I have more questions?</summary>
+              <p>We’d be happy to help. Please call either of the <a href="#guest-contacts">contact numbers</a> above.</p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="footer has-text-centered">
-      <p>With love, Saanika &amp; Kushagra</p>
+      <img class="footer-flowers" src="image/divider-flowers-leaves.png" width="340" height="120" alt="" loading="lazy">
+      <p class="footer-message">From our family to yours, with love</p>
+      <p class="footer-family">The Parkhi–Goel Family</p>
     </footer>
   </body>
 </html>

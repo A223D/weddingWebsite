@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css?family=Dancing+Script:600|Grand+Hotel|Lato|Raleway|Rouge+Script");
 
 :root {
+  --color-rose-text: #4f3333;
   --color-rose-deep: #583939;
   --color-rose-dark: #794955;
   --color-rose: #996e6d;
@@ -210,6 +211,37 @@ html {
   text-decoration: underline;
 }
 
+.about-frame {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2.5rem);
+  border: 3px double var(--color-blush);
+  border-radius: 0.75rem;
+  background: var(--color-white);
+  box-shadow: 0 0.55rem 1.65rem rgb(0 0 0 / 6%);
+}
+
+.about-frame::before,
+.about-frame::after {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: solid var(--color-rose);
+  content: "";
+  pointer-events: none;
+}
+
+.about-frame::before {
+  inset: 0.45rem auto auto 0.45rem;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 0.25rem;
+}
+
+.about-frame::after {
+  inset: auto 0.45rem 0.45rem auto;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 0.25rem;
+}
+
 .about-story {
   display: grid;
   grid-template-areas: "saanika timeline kushagra";
@@ -353,6 +385,7 @@ html {
 
 #families {
   padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--color-rose-text);
 }
 
 #families-title {
@@ -368,6 +401,14 @@ html {
   margin: 0 auto;
 }
 
+@media (max-width: 639px) {
+  .family-portraits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    max-width: 26rem;
+  }
+}
+
 .family-portrait {
   margin: 0;
 }
@@ -378,7 +419,7 @@ html {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-rose-deep);
+  color: inherit;
   cursor: pointer;
   font: inherit;
   perspective: 70rem;
@@ -410,7 +451,12 @@ html {
   display: block;
   width: 100%;
   height: auto;
-  transform: scale(1.1);
+  transform: scale(1.28);
+  transform-origin: 50% 40%;
+}
+
+.family-photo-front--parkhi img {
+  transform-origin: 70% 65%;
 }
 
 .family-photo-back {
@@ -463,12 +509,10 @@ html {
 
 .family-portrait figcaption {
   margin-top: 0.85rem;
-  color: var(--color-rose-deep);
 }
 
 .family-portrait-side {
   margin-bottom: 0.6rem;
-  color: var(--color-rose-deep);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -619,7 +663,8 @@ html {
 }
 
 .dress-code-subtitle,
-#rsvp-title {
+#rsvp-title,
+.footer-family {
   font-family: 'Dancing Script', 'Grand Hotel', cursive;
   font-weight: 600;
 }
@@ -786,8 +831,152 @@ html {
   }
 }
 
+.guest-info {
+  padding: clamp(2.75rem, 6vw, 4.5rem) clamp(1rem, 5vw, 2.5rem);
+  background: var(--color-soft-white);
+}
+
+#guest-info-title {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0;
+}
+
+.guest-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.guest-info-card {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--color-blush);
+  border-radius: 0.6rem;
+  background: var(--color-white);
+  color: var(--color-rose-deep);
+}
+
+.guest-info-card h3,
+.guest-faq h3 {
+  margin-bottom: 0.7rem;
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+}
+
+.guest-info-card address {
+  font-style: normal;
+  line-height: 1.65;
+}
+
+.guest-contact {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3rem 0.75rem;
+  text-align: left;
+}
+
+.guest-contact dt {
+  font-weight: 600;
+}
+
+.guest-contact dd {
+  margin: 0;
+}
+
+.guest-contact a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  white-space: nowrap;
+}
+
+.guest-contact a,
+.guest-faq a {
+  color: var(--color-rose-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guest-contact a:hover,
+.guest-faq a:hover,
+.guest-faq summary:hover {
+  background: var(--color-blush-light);
+}
+
+.guest-contact a:focus-visible,
+.guest-faq :is(a, summary):focus-visible {
+  outline: 2px solid var(--color-rose-deep);
+  outline-offset: 3px;
+}
+
+.guest-faq {
+  max-width: 44rem;
+  margin: 1.75rem auto 0;
+  color: var(--color-rose-deep);
+  text-align: left;
+}
+
+.guest-faq h3 {
+  text-align: center;
+}
+
+.guest-faq details {
+  border-bottom: 1px solid var(--color-blush);
+}
+
+.guest-faq summary {
+  padding: 0.8rem 0.65rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guest-faq details p {
+  padding: 0 0.65rem 0.85rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 639px) {
+  .guest-info-grid,
+  .guest-faq {
+    max-width: 26rem;
+  }
+
+  .guest-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 #rsvp {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-inline: clamp(1rem, 5vw, 2.5rem);
+}
+
+#rsvp::before,
+#rsvp::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(15rem, 38vw, 28rem);
+  aspect-ratio: 340 / 120;
+  background: url("../image/divider-flowers-leaves.png") center / contain no-repeat;
+  content: "";
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+#rsvp::before {
+  top: clamp(0.75rem, 3vw, 2.5rem);
+  left: max(-0.5rem, calc(50% - 33rem));
+  transform: rotate(-14deg);
+}
+
+#rsvp::after {
+  right: max(-0.5rem, calc(50% - 33rem));
+  bottom: clamp(0.75rem, 3vw, 2.5rem);
+  transform: rotate(14deg) scaleX(-1);
 }
 
 .rsvp-panel {
@@ -864,6 +1053,26 @@ html {
 
 #rsvp-status:not(:empty) {
   margin-top: 1rem;
+}
+
+.rsvp-gift-note {
+  max-width: 29rem;
+  margin: 1.75rem auto 0;
+  color: var(--color-blush-light);
+  font-family: Georgia, serif;
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.rsvp-gift-note::before {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  margin: 0 auto 0.85rem;
+  background: var(--color-blush);
+  content: "";
 }
 
 @media (max-width: 599px) {
@@ -1018,6 +1227,8 @@ html {
 
 .main-content .section-light.about-section {
   padding-block: clamp(2.75rem, 6vw, 4rem) 8rem;
+  padding-inline: clamp(0.85rem, 4vw, 2.5rem);
+  background-color: var(--color-soft-white);
 }
 
 .main-content .about-section .section-title {
@@ -1101,7 +1312,7 @@ html {
 .main-content .section-title {
   font-family: 'Raleway', sans-serif;
   font-weight: 900;
-  color: var(--color-rose);
+  color: var(--color-rose-text);
   text-transform: uppercase;
   font-size: 1.5rem;
   letter-spacing: 0px;
@@ -1155,34 +1366,37 @@ vertical-align: middle;
 }
 
 .footer {
-  bottom: 0;
-  width: 100vw;
-  padding: 10px 10px 10px 10px;
-  line-height: 25px;
-  text-align: center;
-  vertical-align: middle;
-  background: var(--color-rose-footer);
-  color: var(--color-soft-white);
+  padding: clamp(1.6rem, 5vw, 2.8rem) 1.25rem;
+  border-top: 1px solid var(--color-rose-footer);
+  background: var(--color-blush-light);
+  color: var(--color-rose-text);
 }
 
-.footer p {
-  color: var(--color-white);
-  font-weight: 500;
-  font-size: 10pt;
-  display: inline-block;
-  vertical-align: middle;
+.footer-message {
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2.6vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
+.footer-family {
+  margin-top: 0.45rem;
+  font-size: clamp(1.85rem, 5vw, 3rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.footer-flowers {
+  display: block;
+  width: 9rem;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.85rem;
+}
 
 .main-content .no-padding-top {
   padding-top: 0px;
-}
-
-.footer img{
-  margin: 10px 0px 10px 10px;
-  display: inline-block;
-  max-height: 24px;
-  vertical-align: middle;
 }
 
 .footer a .nav-item {
