@@ -27,6 +27,44 @@ if (!countdown.hidden) {
   }, 1000);
 }
 
+const heroVideo = document.querySelector(".hero-background-video");
+const heroVideoToggle = document.querySelector(".hero-video-toggle");
+const heroMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function updateHeroVideoButton() {
+  heroVideoToggle.textContent = heroVideo.paused ? "Play background video" : "Pause background video";
+}
+
+function playHeroVideo() {
+  heroVideo.play().catch(updateHeroVideoButton);
+}
+
+function applyHeroMotionPreference() {
+  heroVideo.hidden = heroMotion.matches;
+  heroVideoToggle.hidden = heroMotion.matches;
+
+  if (heroMotion.matches) {
+    heroVideo.pause();
+    return;
+  }
+
+  if (!heroVideo.hasAttribute("src")) {
+    heroVideo.defaultPlaybackRate = 0.6;
+    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.playbackRate = heroVideo.defaultPlaybackRate;
+  }
+  playHeroVideo();
+}
+
+heroVideo.addEventListener("play", updateHeroVideoButton);
+heroVideo.addEventListener("pause", updateHeroVideoButton);
+heroVideoToggle.addEventListener("click", () => {
+  if (heroVideo.paused) playHeroVideo();
+  else heroVideo.pause();
+});
+heroMotion.addEventListener("change", applyHeroMotionPreference);
+applyHeroMotionPreference();
+
 if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const aboutObserver = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {

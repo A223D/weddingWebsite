@@ -65,12 +65,63 @@ html {
 
 
 .hero {
-  background: radial-gradient(ellipse at top, var(--color-rose), var(--color-rose-deep));
-  background-attachment: fixed;
-  background-size: cover;
+  position: relative;
+  isolation: isolate;
+  background: var(--color-rose-deep) url("../image/engagement-hero-poster.jpg") center / cover no-repeat;
   color: white;
   box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
   font-family: 'Raleway', sans-serif;
+  text-shadow: 0 1px 3px rgb(20 10 10 / 90%), 0 0 0.9rem rgb(20 10 10 / 65%);
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(32 22 22 / 70%), rgb(32 22 22 / 73%) 45%, rgb(29 18 18 / 82%));
+  content: "";
+  pointer-events: none;
+}
+
+.hero-background-video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero-video-toggle {
+  position: absolute;
+  right: clamp(0.75rem, 3vw, 2rem);
+  bottom: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-blush);
+  border-radius: 999px;
+  background: var(--color-rose-deep);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.hero-video-toggle:hover {
+  background: var(--color-blush-light);
+  color: var(--color-rose-deep);
+}
+
+.hero-video-toggle:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .hero .hero-body {
+    padding-bottom: 4rem;
+  }
 }
 
 
@@ -677,27 +728,13 @@ html {
   background: var(--color-white);
 }
 
-.dress-code-image-placeholder,
 .dress-code-category img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 0.3rem;
   background: var(--color-leaf-light);
   object-fit: contain;
-}
-
-.dress-code-image-placeholder {
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--color-leaf);
-}
-
-.dress-code-image-placeholder::after {
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 1px solid var(--color-leaf);
-  content: "";
-  transform: rotate(45deg);
 }
 
 .dress-code-category h3 {

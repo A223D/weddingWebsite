@@ -20,6 +20,7 @@ You can fill in the blanks in this file or send the answers in chat. Mark any op
 - [ ] **Original wedding photos** — Share one wedding photo for Sonali and Abhijit Parkhi and one for Vaishali and Vivek Goel. These will go on the reverse sides of their family portraits. ______
 - [ ] **About the couple (optional)** — Share a short story, a few milestones, or brief bios. Add any captions you’d like printed with photos. ______
 - [ ] **Photos (optional)** — Which photo should be featured at the top or in a gallery? Include captions and any credit you want displayed. ______
+- [x] **Hero video** — The engagement teaser excerpt from 0:14 to 0:26 loops silently at 60% speed behind the invitation. A still frame is available for reduced motion.
 
 ## Reception agenda
 
@@ -32,7 +33,8 @@ You can fill in the blanks in this file or send the answers in chat. Mark any op
 - [ ] **Venue address and map pin** — Share the full address and the map link for your booked lawn or hall. The website currently links to a Google Maps search by venue name. ______
 - [ ] **Arrival logistics (optional)** — Which gate or landmark should guests use? Include parking, valet, drop-off, or accessibility details if relevant. ______
 - [x] **Dress code** — Maharashtrian Traditional / Festive, with separate inspiration pop-ups for women and men.
-- [ ] **Dress code images** — Share one collage or image per category for the inspiration pop-ups. ______
+- [x] **Women’s dress code images** — The For Women pop-up includes one illustration per category.
+- [x] **Men’s dress code images** — The For Men pop-up includes one illustration per category.
 - [ ] **Guest notes (optional)** — Share any travel, accommodation, or gift guidance you want on the invitation. ______
 - [ ] **RSVP deadline** — When should guests respond? ______
 - [ ] **RSVP fields** — The form currently asks for name, attendance, guest count, and an optional message. Should we collect companion names, dietary or accessibility needs, or contact details? ______
