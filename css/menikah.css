@@ -472,6 +472,17 @@ html {
   transform: rotateY(180deg);
 }
 
+.family-photo-back--wedding img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 2%;
+  transform: scale(1.12);
+  transform-origin: 16% top;
+}
+
 .family-photo-toggle[aria-pressed="true"] .family-photo-faces {
   transform: rotateY(180deg);
 }

@@ -17,7 +17,8 @@ You can fill in the blanks in this file or send the answers in chat. Mark any op
 - [x] **Display names** — Saanika & Kushagra
 - [x] **Family names** — Sonali and Abhijit Parkhi, Vaishali and Vivek Goel, and Vidushi Goel.
 - [x] **Family photos** — Hers.JPG and His.JPG are on the fronts of the Parkhi and Goel cards.
-- [ ] **Original wedding photos** — Share one wedding photo for Sonali and Abhijit Parkhi and one for Vaishali and Vivek Goel. These will go on the reverse sides of their family portraits. ______
+- [x] **Parkhi wedding photo** — Sonali and Abhijit Parkhi’s wedding photo is on the back of the Hers card.
+- [ ] **Goel wedding photo** — Share a wedding photo for Vaishali and Vivek Goel for the back of the His card. ______
 - [ ] **About the couple (optional)** — Share a short story, a few milestones, or brief bios. Add any captions you’d like printed with photos. ______
 - [ ] **Photos (optional)** — Which photo should be featured at the top or in a gallery? Include captions and any credit you want displayed. ______
 - [x] **Hero video** — The engagement teaser excerpt from 0:14 to 0:26 loops silently at 60% speed behind the invitation. A still frame is available for reduced motion.
