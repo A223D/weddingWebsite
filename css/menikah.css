@@ -483,6 +483,17 @@ html {
   transform-origin: 16% top;
 }
 
+.family-photo-back--goel img {
+  position: absolute;
+  top: -5.5%;
+  left: 112%;
+  width: 79.4%;
+  height: auto;
+  max-width: none;
+  transform: rotate(90deg);
+  transform-origin: top left;
+}
+
 .family-photo-toggle[aria-pressed="true"] .family-photo-faces {
   transform: rotateY(180deg);
 }
