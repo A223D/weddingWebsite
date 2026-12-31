@@ -10,6 +10,12 @@ const script = fs.readFileSync(path.join(__dirname, "../js/rsvp.js"), "utf8");
 function loadForm(fetch, fields = { name: "Test Guest", attending: "Yes", guests: "2", website: "" }) {
   const button = { disabled: false };
   const status = { textContent: "" };
+  const field = {};
+  const guests = { closest: () => field };
+  const attending = {
+    value: fields.attending,
+    addEventListener(event, fn) { assert.equal(event, "change"); this.change = fn; }
+  };
   let resetCount = 0;
   let submit;
   const form = {
@@ -21,7 +27,7 @@ function loadForm(fetch, fields = { name: "Test Guest", attending: "Yes", guests
       assert.equal(selector, "button[type=submit]");
       return button;
     },
-    reset() { resetCount++; }
+    reset() { resetCount++; attending.value = ""; }
   };
   vm.runInNewContext(script, {
     document: {
@@ -29,7 +35,7 @@ function loadForm(fetch, fields = { name: "Test Guest", attending: "Yes", guests
         assert.equal(event, "DOMContentLoaded");
         handler();
       },
-      getElementById(id) { return { "rsvp-form": form, "rsvp-status": status }[id]; }
+      getElementById(id) { return { "rsvp-form": form, "rsvp-status": status, "rsvp-attending": attending, "rsvp-guests": guests }[id]; }
     },
     FormData: function (submittedForm) {
       assert.equal(submittedForm, form);
@@ -38,7 +44,7 @@ function loadForm(fetch, fields = { name: "Test Guest", attending: "Yes", guests
     fetch
   });
   return {
-    button,
+    button, field, guests, attending,
     status,
     get resetCount() { return resetCount; },
     submit() {
@@ -50,7 +56,7 @@ function loadForm(fetch, fields = { name: "Test Guest", attending: "Yes", guests
 }
 
 test("posts all named fields and restores the form after success", async () => {
-  const fields = { name: "Test Guest", attending: "No", guests: "1", message: "Congratulations!", website: "" };
+  const fields = { name: "Test Guest", attending: "Yes", guests: "1", message: "Congratulations!", website: "" };
   let resolveResponse;
   const pending = new Promise(resolve => { resolveResponse = resolve; });
   const form = loadForm((url, request) => {
@@ -86,3 +92,23 @@ for (const [name, fetch, message] of [
     assert.equal(form.button.disabled, false);
   });
 }
+
+test("a decline hides the count, submits zero and resets the controls", async () => {
+  let sent;
+  const form = loadForm(async (_, request) => {
+    sent = JSON.parse(request.body);
+    return { json: async () => ({ ok: true }) };
+  }, { attending: "No", guests: "4" });
+  assert.equal(form.field.hidden, true);
+  form.attending.value = "Yes";
+  form.attending.change();
+  assert.equal(form.guests.disabled, false);
+  form.attending.value = "No";
+  form.attending.change();
+  assert.equal(form.guests.disabled, true);
+  form.submit();
+  await nextTurn();
+  assert.equal(sent.guests, "0");
+  assert.equal(form.field.hidden, false);
+  assert.equal(form.guests.disabled, false);
+});

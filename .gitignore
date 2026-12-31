@@ -2,3 +2,5 @@ api/config.php
 data/*.sqlite*
 /fonts/tempting-local.ttf
 .DS_Store
+/deployment-private/
+/wedding.zip

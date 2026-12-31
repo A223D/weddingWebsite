@@ -19,7 +19,7 @@
   <body>
     <header class="header-wrapper" id="home">
       <div class="hero is-large">
-        <video class="hero-background-video" data-src="video/engagement-hero.mp4" poster="image/engagement-hero-poster.jpg" preload="none" muted loop playsinline aria-hidden="true" hidden></video>
+        <video class="hero-background-video" data-src="video/engagement-desktop.mp4" data-mobile-src="video/engagement-mobile.mp4" poster="image/engagement-hero-poster.jpg" preload="none" muted loop playsinline aria-hidden="true" hidden></video>
         <nav class="reception-nav" aria-label="Invitation">
           <a href="#families">Our Families</a>
           <a href="#agenda">Agenda</a>
@@ -60,7 +60,7 @@
           <h2 class="title section-title" id="about-title">About Us</h2>
           <div class="about-story">
             <figure class="about-portrait about-portrait--saanika" data-about-reveal>
-              <img src="image/saanika-portrait.jpg" width="821" height="1231" alt="Portrait of Saanika" loading="lazy">
+              <img src="image/saanika-portrait-448.webp" srcset="image/saanika-portrait-448.webp 448w, image/saanika-portrait-672.webp 672w" sizes="224px" width="821" height="1231" alt="Portrait of Saanika" loading="lazy">
               <figcaption>Saanika Parkhi</figcaption>
             </figure>
 
@@ -93,7 +93,7 @@
             </ol>
 
             <figure class="about-portrait about-portrait--kushagra" data-about-reveal>
-              <img src="image/kushagra-portrait.jpg" width="821" height="1231" alt="Portrait of Kushagra" loading="lazy">
+              <img src="image/kushagra-portrait-448.webp" srcset="image/kushagra-portrait-448.webp 448w, image/kushagra-portrait-672.webp 672w" sizes="224px" width="821" height="1231" alt="Portrait of Kushagra" loading="lazy">
               <figcaption>Kushagra Goel</figcaption>
             </figure>
           </div>
@@ -109,7 +109,7 @@
               <button class="family-photo-toggle" type="button" aria-pressed="false" aria-describedby="parkhi-family-names" disabled>
                 <span class="family-photo-faces">
                   <span class="family-photo-front family-photo-front--parkhi">
-                    <img src="image/parkhi-family.jpg" width="1846" height="1231" alt="" loading="lazy">
+                    <img src="image/parkhi-family-768.webp" srcset="image/parkhi-family-768.webp 768w, image/parkhi-family-1280.webp 1280w" sizes="auto, (max-width: 639px) min(100vw, 416px), 360px" width="1846" height="1231" alt="" loading="lazy">
                   </span>
                   <span class="family-photo-back family-photo-back--wedding" id="parkhi-wedding-photo" aria-hidden="true">
                     <img src="image/parkhi-wedding.jpg" width="720" height="1280" alt="Sonali and Abhijit Parkhi on their wedding day" loading="lazy">
@@ -126,7 +126,7 @@
               <button class="family-photo-toggle" type="button" aria-pressed="false" aria-describedby="goel-family-names" disabled>
                 <span class="family-photo-faces">
                   <span class="family-photo-front">
-                    <img src="image/goel-family.jpg" width="1846" height="1231" alt="" loading="lazy">
+                    <img src="image/goel-family-768.webp" srcset="image/goel-family-768.webp 768w, image/goel-family-1280.webp 1280w" sizes="auto, (max-width: 639px) min(100vw, 416px), 360px" width="1846" height="1231" alt="" loading="lazy">
                   </span>
                   <span class="family-photo-back family-photo-back--goel" id="goel-wedding-photo" aria-hidden="true">
                     <img src="image/Wedding%20image.jpeg" width="900" height="1600" alt="Vaishali and Vivek Goel on their wedding day" loading="lazy">
@@ -310,8 +310,8 @@
               </div>
             </div>
             <div class="field">
-              <label class="label" for="rsvp-guests">Number of guests</label>
-              <div class="control"><input class="input" id="rsvp-guests" type="number" name="guests" min="1" max="6" value="1"></div>
+              <label class="label" for="rsvp-guests">Number of guests, including yourself</label>
+              <div class="control"><input class="input" id="rsvp-guests" type="number" name="guests" required min="1" max="6" value="1"></div>
             </div>
             <div class="field">
               <label class="label" for="rsvp-message">A little note for us (optional)</label>

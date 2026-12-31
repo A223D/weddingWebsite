@@ -35,35 +35,50 @@ function updateHeroVideoButton() {
   heroVideoToggle.textContent = heroVideo.paused ? "Play background video" : "Pause background video";
 }
 
-function playHeroVideo() {
-  heroVideo.play().catch(updateHeroVideoButton);
-}
+const connection = navigator.connection;
+let userPaused = false;
+let userRequestedPlay = false;
+let heroVisible = !("IntersectionObserver" in window);
 
-function applyHeroMotionPreference() {
+function syncHeroPlayback() {
+  const saveData = connection && (connection.saveData || /^(slow-)?2g$/.test(connection.effectiveType));
   heroVideo.hidden = heroMotion.matches;
   heroVideoToggle.hidden = heroMotion.matches;
 
-  if (heroMotion.matches) {
+  if (heroMotion.matches || userPaused || !heroVisible || document.hidden ||
+      (saveData && !userRequestedPlay)) {
     heroVideo.pause();
+    updateHeroVideoButton();
     return;
   }
 
   if (!heroVideo.hasAttribute("src")) {
+    // The narrower encode keeps the same centre crop as object-fit: cover.
+    const portrait = heroVideo.clientWidth <= heroVideo.clientHeight * 0.8;
     heroVideo.defaultPlaybackRate = 0.6;
-    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.src = portrait ? heroVideo.dataset.mobileSrc : heroVideo.dataset.src;
     heroVideo.playbackRate = heroVideo.defaultPlaybackRate;
   }
-  playHeroVideo();
+  heroVideo.play().catch(updateHeroVideoButton);
 }
 
 heroVideo.addEventListener("play", updateHeroVideoButton);
 heroVideo.addEventListener("pause", updateHeroVideoButton);
 heroVideoToggle.addEventListener("click", () => {
-  if (heroVideo.paused) playHeroVideo();
-  else heroVideo.pause();
+  userPaused = !heroVideo.paused;
+  userRequestedPlay = !userPaused;
+  syncHeroPlayback();
 });
-heroMotion.addEventListener("change", applyHeroMotionPreference);
-applyHeroMotionPreference();
+heroMotion.addEventListener("change", syncHeroPlayback);
+document.addEventListener("visibilitychange", syncHeroPlayback);
+if (connection) connection.addEventListener("change", syncHeroPlayback);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    syncHeroPlayback();
+  }).observe(heroVideo.parentElement);
+}
+syncHeroPlayback();
 
 if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const aboutObserver = new IntersectionObserver((entries, observer) => {

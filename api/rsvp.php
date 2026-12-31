@@ -31,6 +31,9 @@ foreach ($in as $k => $v) {
 }
 if (!$data) respond(400, ['ok' => false, 'error' => 'Empty submission']);
 
+// Older clients may still send a positive party size for a decline.
+if (($data['attending'] ?? '') === 'No') $data['guests'] = '0';
+
 $ip = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . config()['secret']);
 $pdo = db();
 

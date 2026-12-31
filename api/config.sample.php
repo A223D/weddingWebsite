@@ -1,8 +1,8 @@
 <?php
-// Copy to api/config.php (which is git-ignored) and fill in.
-// Generate the hash with:  php -r 'echo password_hash("your-password", PASSWORD_DEFAULT), "\n";'
-return [
-    'admin_password_hash' => '',
-    // Any long random string; used to hash visitor IPs for rate limiting.
-    'secret' => 'change-me',
-];
+// Copy to api/config.php on the host. Use the absolute home path from cPanel.
+$file = '/home/CPANEL_USERNAME/wedding-private/config.php';
+if (!is_file($file)) {
+    http_response_code(500);
+    exit('Private RSVP configuration unavailable.');
+}
+return require $file;
